@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS | Creative Agency</title>
+    
+    <!-- Tailwind CSS (via CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#050507',
+                            card: '#0F0F13',
+                            primary: '#6366f1', // Indigo
+                            accent: '#a855f7', // Purple
+                            glow: '#00f2ff',   // Cyan
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Premium Styles */
+        body {
+            background-color: #050507;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050507;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6366f1;
+        }
+
+        /* Glassmorphism Utilities */
+        .glass {
+            background: rgba(15, 15, 19, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .glass-card {
+            background: linear-gradient(145deg, rgba(20,20,25,0.6) 0%, rgba(10,10,12,0.8) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: 0 10px 40px -10px rgba(99, 102, 241, 0.2);
+        }
+
+        /* Neon Glow Text */
+        .text-glow {
+            text-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #6366f1, #a855f7, #00f2ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 200% auto;
+            animation: gradientMove 5s ease infinite;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Scroll Reveal Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Floating Orb Backgrounds */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            z-index: -1;
+        }
+
+        /* Chatbot Animations */
+        .chat-enter {
+            animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .chat-exit {
+            animation: slideOut 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes slideOut {
+            from { opacity: 1; transform: translateY(0) scale(1); }
+            to { opacity: 0; transform: translateY(20px) scale(0.95); pointer-events: none; }
+        }
+        
+        .typing-dot {
+            animation: typing 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-accent selection:text-white">
+
+    <!-- Background Orbs -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="orb w-96 h-96 bg-brand-primary/20 top-[-10%] left-[-10%] animate-pulse-slow"></div>
+        <div class="orb w-80 h-80 bg-brand-accent/20 bottom-[10%] right-[-5%] animate-float"></div>
+        <div class="orb w-64 h-64 bg-brand-glow/10 top-[40%] left-[30%] animate-pulse-slow" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 transition-all duration-300 top-0" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <span class="font-display text-2xl font-bold tracking-tighter text-white">
+                        NEXUS<span class="text-brand-primary">.</span>AGENCY
+                    </span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#services" class="hover:text-brand-glow transition-colors px-3 py-2 rounded-md text-sm font-medium">Services</a>
+                        <a href="#portfolio" class="hover:text-brand-glow transition-colors px-3 py-2 rounded-md text-sm font-medium">Work</a>
+                        <a href="#pricing" class="hover:text-brand-glow transition-colors px-3 py-2 rounded-md text-sm font-medium">Pricing</a>
+                        <a href="#about" class="hover:text-brand-glow transition-colors px-3 py-2 rounded-md text-sm font-medium">About</a>
+                        <a href="#contact" class="bg-white/10 hover:bg-white/20 border border-white/10 text-white px-5 py-2 rounded-full text-sm font-medium transition-all hover:scale-105">
+                            Start Project
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" onclick="toggleMobileMenu()" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-white/10 focus:outline-none">
+                        <i class="ph ph-list text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden glass absolute w-full border-t border-gray-800" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#services" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Services</a>
+                <a href="#portfolio" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Work</a>
+                <a href="#pricing" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Pricing</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="text-brand-primary font-bold block px-3 py-2 rounded-md text-base">Start Project</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            
+            <div class="inline-block mb-4 px-4 py-1 rounded-full glass border-brand-accent/30 animate-float">
+                <span class="text-brand-glow text-xs uppercase tracking-widest font-bold">The Future of Content</span>
+            </div>
+
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-display font-bold tracking-tight mb-6 leading-tight">
+                We Craft <br>
+                <span class="gradient-text">Digital Reality</span>
+            </h1>
+
+            <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-400 font-light mb-10">
+                Premium advertising, cinematic editing, and strategic content for brands that refuse to blend in.
+            </p>
+
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#portfolio" class="group relative px-8 py-4 bg-white text-black font-bold rounded-full overflow-hidden transition-transform hover:scale-105">
+                    <span class="relative z-10">View Our Work</span>
+                    <div class="absolute inset-0 bg-brand-glow opacity-0 group-hover:opacity-20 transition-opacity"></div>
+                </a>
+                <a href="#contact" class="px-8 py-4 glass text-white font-medium rounded-full hover:bg-white/10 transition-all flex items-center justify-center gap-2">
+                    Let's Talk <i class="ph ph-arrow-right"></i>
+                </a>
+            </div>
+
+            <!-- Hero Floating Elements -->
+            <div class="absolute top-1/2 left-10 hidden lg:block animate-float" style="animation-delay: 1s;">
+                <div class="glass-card p-4 rounded-2xl w-48 text-left">
+                    <div class="flex items-center gap-2 mb-2">
+                        <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                        <span class="text-xs text-gray-400">Recording...</span>
+                    </div>
+                    <div class="h-12 w-full bg-gray-700/50 rounded animate-pulse"></div>
+                </div>
+            </div>
+
+            <div class="absolute bottom-20 right-10 hidden lg:block animate-float" style="animation-delay: 0.5s;">
+                <div class="glass-card p-4 rounded-2xl w-56 text-left border-l-4 border-brand-primary">
+                    <div class="text-2xl font-bold font-display">+145%</div>
+                    <div class="text-xs text-gray-400">Engagement Increase</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Down Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-pulse">
+            <i class="ph ph-arrow-down text-gray-500 text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-5xl font-display font-bold mb-4">Our Expertise</h2>
+                <p class="text-gray-400 max-w-xl mx-auto">We don't just make content; we engineer attention using a blend of creativity and data.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Service 1 -->
+                <div class="glass-card p-8 rounded-3xl relative overflow-hidden group reveal">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="ph ph-video-camera text-8xl text-brand-primary"></i>
+                    </div>
+                    <div class="w-12 h-12 bg-brand-primary/20 rounded-xl flex items-center justify-center mb-6 text-brand-primary">
+                        <i class="ph ph-film-strip text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Short-Form Editing</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">High-retention editing for Reels, TikTok, and Shorts. Captions, sound design, and pacing that hooks.</p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="glass-card p-8 rounded-3xl relative overflow-hidden group reveal" style="transition-delay: 100ms;">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="ph ph-paint-brush-broad text-8xl text-brand-accent"></i>
+                    </div>
+                    <div class="w-12 h-12 bg-brand-accent/20 rounded-xl flex items-center justify-center mb-6 text-brand-accent">
+                        <i class="ph ph-bezier-curve text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Graphic Design</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Thumbnails that get clicks, posters that stop the scroll, and logos that define your brand identity.</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="glass-card p-8 rounded-3xl relative overflow-hidden group reveal" style="transition-delay: 200ms;">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="ph ph-megaphone text-8xl text-brand-glow"></i>
+                    </div>
+                    <div class="w-12 h-12 bg-brand-glow/20 rounded-xl flex items-center justify-center mb-6 text-brand-glow">
+                        <i class="ph ph-chart-line-up text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Ad Creation</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Performance creatives designed for Meta and YouTube Ads. ROI-focused hooks and CTAs.</p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="glass-card p-8 rounded-3xl relative overflow-hidden group reveal">
+                    <div class="w-12 h-12 bg-pink-500/20 rounded-xl flex items-center justify-center mb-6 text-pink-500">
+                        <i class="ph ph-instagram-logo text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Social Media Mgmt</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Full-stack account handling. Posting schedules, community engagement, and growth strategy.</p>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="glass-card p-8 rounded-3xl relative overflow-hidden group reveal" style="transition-delay: 100ms;">
+                    <div class="w-12 h-12 bg-emerald-500/20 rounded-xl flex items-center justify-center mb-6 text-emerald-500">
+                        <i class="ph ph-strategy text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Digital Marketing</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Comprehensive campaign planning, funnel building, and analytics reporting.</p>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="glass-card p-8 rounded-3xl relative overflow-hidden group reveal flex flex-col justify-center items-center text-center border-dashed border-2 border-gray-700 hover:border-brand-primary" style="transition-delay: 200ms;">
+                    <h3 class="text-xl font-bold mb-2">Custom Request?</h3>
+                    <p class="text-gray-400 text-sm mb-4">We adapt to your needs.</p>
+                    <a href="#contact" class="text-brand-primary font-medium hover:underline">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-24 bg-black/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 reveal">
+                <div>
+                    <h2 class="text-3xl md:text-5xl font-display font-bold mb-2">Selected Works</h2>
+                    <p class="text-gray-400">Visuals that speak louder than words.</p>
+                </div>
+                <!-- REMOVED "See All Projects" Link as requested -->
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Project 1 (Video Style) -->
+                <div class="group relative aspect-[9/16] rounded-2xl overflow-hidden cursor-pointer reveal">
+                    <img src="https://images.unsplash.com/photo-1616469829941-c7200edec809?q=80&w=800&auto=format&fit=crop" alt="Gym Ad" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-brand-primary text-xs font-bold uppercase tracking-wider mb-1">Fitness Brand</span>
+                        <h3 class="text-xl font-bold">Viral Reel Edit</h3>
+                        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-16 h-16 bg-white/20 backdrop-blur rounded-full flex items-center justify-center">
+                            <i class="ph ph-play-fill text-white text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 (Thumbnail/Graphic) -->
+                <div class="group relative aspect-square md:aspect-auto md:col-span-2 rounded-2xl overflow-hidden cursor-pointer reveal" style="transition-delay: 100ms;">
+                    <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=1600&auto=format&fit=crop" alt="Corporate Strategy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-brand-accent text-xs font-bold uppercase tracking-wider mb-1">Tech Startup</span>
+                        <h3 class="text-2xl font-bold">Marketing Campaign Assets</h3>
+                    </div>
+                </div>
+
+                <!-- Project 3 (Product) -->
+                <div class="group relative aspect-square rounded-2xl overflow-hidden cursor-pointer reveal">
+                    <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=800&auto=format&fit=crop" alt="Product Photography" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-brand-glow text-xs font-bold uppercase tracking-wider mb-1">E-Commerce</span>
+                        <h3 class="text-xl font-bold">Product Launch Graphics</h3>
+                    </div>
+                </div>
+
+                <!-- Project 4 (Thumbnail) -->
+                <div class="group relative aspect-[16/9] md:col-span-2 rounded-2xl overflow-hidden cursor-pointer reveal" style="transition-delay: 100ms;">
+                    <img src="https://images.unsplash.com/photo-1626785774573-4b799312c546?q=80&w=1600&auto=format&fit=crop" alt="YouTube Thumbnails" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-white text-xs font-bold uppercase tracking-wider mb-1">Content Creator</span>
+                        <h3 class="text-xl font-bold">YouTube Thumbnail Package</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-24 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-5xl font-display font-bold mb-16 text-center reveal">Client Stories</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="glass p-8 rounded-2xl reveal">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="ph ph-star-fill"></i><i class="ph ph-star-fill"></i><i class="ph ph-star-fill"></i><i class="ph ph-star-fill"></i><i class="ph ph-star-fill"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6 leading-relaxed">"The editing quality completely transformed our engagement rates. Our Reels went from 1k views to averaging 50k within a month. Incredible ROI."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gray-600 rounded-full overflow-hidden">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Client" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm">Alex Chen</h4>
+                            <p class="text-xs text-gray-500">Founder, FitTech</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="glass p-8 rounded-2xl reveal" style="transition-delay: 100ms;">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="ph ph-star-fill"></i><i class="ph ph-star-fill"></i><i class="ph ph-star-fill"></i><i class="ph ph-star-fill"></i><i class="ph ph-star-fill"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6 leading-relaxed">"Nexus nailed the brand aesthetic immediately. The thumbnails and ad creatives they delivered were exactly what we needed for our Q4 push."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gray-600 rounded-full overflow-hidden">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Client" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm">Sarah Jenkins</h4>
+                            <p class="text-xs text-gray-500">Marketing Dir, Elevate</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="glass p-8 rounded-2xl reveal" style="transition-delay: 200ms;">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="ph ph-star-fill"></i><i class="ph ph-star-fill"></i><i class="ph ph-star-fill"></i><i class="ph ph-star-fill"></i><i class="ph ph-star-fill"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6 leading-relaxed">"Professional, fast, and creative. They don't just edit; they understand storytelling. Highly recommend for any serious creator."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gray-600 rounded-full overflow-hidden">
+                            <img src="https://randomuser.me/api/portraits/men/86.jpg" alt="Client" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm">Marcus O.</h4>
+                            <p class="text-xs text-gray-500">Content Creator (500k+)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-24 bg-gradient-to-b from-transparent to-brand-card/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-5xl font-display font-bold mb-4">Simple Pricing</h2>
+                <p class="text-gray-400">One-time payment. No hidden subscriptions.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Tier 1: Visuals -->
+                <div class="glass-card p-10 rounded-3xl border border-white/5 hover:border-brand-primary/50 transition-colors reveal">
+                    <h3 class="text-2xl font-display font-bold mb-2">Visual Identity</h3>
+                    <p class="text-gray-400 text-sm mb-6">Perfect for static ads, thumbnails, and branding.</p>
+                    <!-- UPDATED PRICE: Rupees, One-time -->
+                    <div class="text-4xl font-bold mb-8">₹2,999<span class="text-lg text-gray-500 font-normal">/one-time</span></div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-sm text-gray-300"><i class="ph ph-check text-brand-primary"></i> 10 Custom Thumbnails</li>
+                        <li class="flex items-center gap-3 text-sm text-gray-300"><i class="ph ph-check text-brand-primary"></i> 5 Ad Creatives (Static)</li>
+                        <li class="flex items-center gap-3 text-sm text-gray-300"><i class="ph ph-check text-brand-primary"></i> Logo & Branding Refinements</li>
+                        <li class="flex items-center gap-3 text-sm text-gray-300"><i class="ph ph-check text-brand-primary"></i> Unlimited Revisions</li>
+                    </ul>
+
+                    <a href="#contact" class="block w-full py-3 rounded-xl border border-white/20 text-center hover:bg-white hover:text-black transition-all font-medium">Get Visuals</a>
+                </div>
+
+                <!-- Tier 2: Motion -->
+                <div class="glass-card p-10 rounded-3xl border border-brand-primary/30 relative reveal" style="transition-delay: 100ms;">
+                    <div class="absolute top-0 right-0 bg-brand-primary text-white text-xs font-bold px-3 py-1 rounded-bl-xl rounded-tr-2xl">POPULAR</div>
+                    <h3 class="text-2xl font-display font-bold mb-2">Motion & Growth</h3>
+                    <p class="text-gray-400 text-sm mb-6">For brands scaling with video content.</p>
+                    <!-- UPDATED PRICE: Rupees, One-time -->
+                    <div class="text-4xl font-bold mb-8">₹9,999<span class="text-lg text-gray-500 font-normal">/one-time</span></div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-sm text-gray-300"><i class="ph ph-check text-brand-accent"></i> 12 Short-Form Edits (Reels/TikTok)</li>
+                        <li class="flex items-center gap-3 text-sm text-gray-300"><i class="ph ph-check text-brand-accent"></i> 4 Long-Form Video Edits</li>
+                        <li class="flex items-center gap-3 text-sm text-gray-300"><i class="ph ph-check text-brand-accent"></i> Scripting Assistance</li>
+                        <li class="flex items-center gap-3 text-sm text-gray-300"><i class="ph ph-check text-brand-accent"></i> Includes "Visual Identity" Pack</li>
+                    </ul>
+
+                    <a href="#contact" class="block w-full py-3 rounded-xl bg-brand-primary text-white text-center hover:bg-brand-primary/80 transition-all font-medium shadow-lg shadow-brand-primary/25">Go Viral</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass rounded-3xl p-8 md:p-16 flex flex-col md:flex-row items-center gap-12 reveal">
+                <div class="w-full md:w-1/3">
+                    <div class="relative w-full aspect-square rounded-2xl overflow-hidden border-2 border-white/10">
+                        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=800&auto=format&fit=crop" alt="Agency Workspace" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-brand-primary/10 mix-blend-overlay"></div>
+                    </div>
+                </div>
+                <div class="w-full md:w-2/3">
+                    <h2 class="text-3xl md:text-4xl font-display font-bold mb-6">Behind The Agency</h2>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        We are a collective of digital natives, editors, and strategists obsessed with the intersection of art and algorithm. I started Nexus with one goal: to kill boring marketing.
+                    </p>
+                    <p class="text-gray-300 mb-8 leading-relaxed">
+                        Whether you are a personal brand looking to explode on TikTok or a corporation needing a visual overhaul, we treat your business like our own. No fluff, just results.
+                    </p>
+                    <div class="flex gap-6">
+                        <div>
+                            <span class="block text-3xl font-bold text-brand-glow">5+</span>
+                            <span class="text-xs text-gray-500 uppercase tracking-wider">Years Exp</span>
+                        </div>
+                        <div>
+                            <span class="block text-3xl font-bold text-brand-glow">100+</span>
+                            <span class="text-xs text-gray-500 uppercase tracking-wider">Clients</span>
+                        </div>
+                        <div>
+                            <span class="block text-3xl font-bold text-brand-glow">10M+</span>
+                            <span class="text-xs text-gray-500 uppercase tracking-wider">Views Generated</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 relative">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-brand-primary/20 blur-[120px] rounded-full pointer-events-none z-0"></div>
+        
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12 reveal">
+                <h2 class="text-3xl md:text-5xl font-display font-bold mb-4">Ready to Scale?</h2>
+                <p class="text-gray-400">Fill out the form below or hit us up on WhatsApp.</p>
+            </div>
+
+            <form class="glass p-8 md:p-10 rounded-3xl space-y-6 reveal" onsubmit="event.preventDefault(); alert('Message sent! We will contact you shortly.');">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label for="name" class="text-sm font-medium text-gray-300">Name</label>
+                        <input type="text" id="name" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-brand-primary transition-colors text-white" placeholder="John Doe" required>
+                    </div>
+                    <div class="space-y-2">
+                        <label for="email" class="text-sm font-medium text-gray-300">Email</label>
+                        <input type="email" id="email" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-brand-primary transition-colors text-white" placeholder="john@company.com" required>
+                    </div>
+                </div>
+                
+                <div class="space-y-2">
+                    <label for="service" class="text-sm font-medium text-gray-300">Service Needed</label>
+                    <select id="service" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-brand-primary transition-colors text-gray-400">
+                        <option>Short-Form Video Editing</option>
+                        <option>Ad Creation</option>
+                        <option>Graphic Design</option>
+                        <option>Full Marketing Package</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="space-y-2">
+                    <label for="message" class="text-sm font-medium text-gray-300">Tell us about your project</label>
+                    <textarea id="message" rows="4" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-brand-primary transition-colors text-white" placeholder="I need help with..."></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-white text-black font-bold py-4 rounded-xl hover:bg-gray-200 transition-colors flex items-center justify-center gap-2">
+                    Send Proposal Request <i class="ph ph-paper-plane-right"></i>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 pt-16 pb-8 bg-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <!-- Branding -->
+                <div class="md:col-span-2">
+                    <span class="font-display text-2xl font-bold tracking-tighter text-white block mb-4">
+                        NEXUS<span class="text-brand-primary">.</span>AGENCY
+                    </span>
+                    <p class="text-gray-400 text-sm max-w-xs">
+                        Elevating brands through premium visuals and strategic storytelling. Based in the digital cloud.
+                    </p>
+                </div>
+                
+                <!-- Links (Socials column REMOVED) -->
+                <div>
+                    <h4 class="font-bold mb-4 text-white">Links</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#services" class="hover:text-brand-primary transition-colors">Services</a></li>
+                        <li><a href="#portfolio" class="hover:text-brand-primary transition-colors">Portfolio</a></li>
+                        <li><a href="#about" class="hover:text-brand-primary transition-colors">About</a></li>
+                        <li><a href="#contact" class="hover:text-brand-primary transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-xs text-gray-500">&copy; 2023 Nexus Agency. All rights reserved.</p>
+                <p class="text-xs text-gray-600">Designed with <i class="ph ph-heart-fill text-red-900"></i></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Chatbot & WhatsApp Container -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-4">
+        
+        <!-- AI Chatbot Window (Hidden by default) -->
+        <div id="ai-chat-window" class="hidden w-80 sm:w-96 bg-brand-card/95 border border-white/10 backdrop-blur-xl rounded-2xl shadow-2xl overflow-hidden flex flex-col transform transition-all origin-bottom-right mb-2">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-brand-primary to-brand-accent p-4 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
+                        <i class="ph ph-robot text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-sm">Nexus AI</h3>
+                        <p class="text-xs text-white/80 flex items-center gap-1"><span class="w-2 h-2 bg-green-400 rounded-full inline-block"></span> Online</p>
+                    </div>
+                </div>
+                <button onclick="toggleChat()" class="text-white/80 hover:text-white"><i class="ph ph-x text-lg"></i></button>
+            </div>
+            
+            <!-- Messages Area -->
+            <div id="chat-messages" class="h-80 overflow-y-auto p-4 space-y-4 bg-black/40">
+                <!-- Welcome Message -->
+                <div class="flex items-start gap-2">
+                    <div class="w-6 h-6 bg-brand-primary/20 rounded-full flex items-center justify-center shrink-0">
+                        <i class="ph ph-robot text-brand-primary text-xs"></i>
+                    </div>
+                    <div class="bg-white/10 p-3 rounded-2xl rounded-tl-none text-sm text-gray-200">
+                        Hello! I'm your creative assistant. How can I help you scale your brand today?
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="p-4 border-t border-white/5 bg-brand-card">
+                <form onsubmit="handleChatSubmit(event)" class="flex gap-2">
+                    <input type="text" id="chat-input" placeholder="Ask about services..." class="flex-1 bg-black/50 border border-white/10 rounded-full px-4 py-2 text-sm text-white focus:outline-none focus:border-brand-primary transition-colors">
+                    <button type="submit" class="w-9 h-9 bg-brand-primary rounded-full flex items-center justify-center hover:bg-brand-primary/80 transition-colors">
+                        <i class="ph ph-paper-plane-right text-white"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- AI Chat Trigger Button -->
+        <button onclick="toggleChat()" class="w-14 h-14 bg-brand-primary rounded-full flex items-center justify-center shadow-lg shadow-brand-primary/30 hover:scale-110 transition-transform group relative">
+            <i class="ph ph-chat-teardrop-text text-2xl text-white"></i>
+            <span class="absolute right-16 top-1/2 -translate-y-1/2 bg-white text-black px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                Chat with AI
+            </span>
+        </button>
+
+        <!-- WhatsApp Button -->
+        <a href="https://wa.me/1234567890" target="_blank" class="w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-lg shadow-green-900/30 hover:scale-110 transition-transform group relative">
+            <i class="ph ph-whatsapp-logo text-3xl text-white"></i>
+            <span class="absolute right-16 top-1/2 -translate-y-1/2 bg-white text-black px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                Hire Me on WhatsApp
+            </span>
+        </a>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Navbar Blur Effect on Scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass');
+                navbar.classList.add('py-2');
+            } else {
+                navbar.classList.remove('glass');
+                navbar.classList.remove('py-2');
+            }
+        });
+
+        // Scroll Reveal Animation with Intersection Observer
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        /* --- AI CHATBOT LOGIC --- */
+        function toggleChat() {
+            const chatWindow = document.getElementById('ai-chat-window');
+            if (chatWindow.classList.contains('hidden')) {
+                chatWindow.classList.remove('hidden');
+                chatWindow.classList.remove('chat-exit');
+                chatWindow.classList.add('chat-enter');
+                setTimeout(() => document.getElementById('chat-input').focus(), 100);
+            } else {
+                chatWindow.classList.remove('chat-enter');
+                chatWindow.classList.add('chat-exit');
+                setTimeout(() => chatWindow.classList.add('hidden'), 300);
+            }
+        }
+
+        async function handleChatSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            if (!message) return;
+
+            // 1. Add User Message
+            addMessage(message, 'user');
+            input.value = '';
+
+            // 2. Show Typing Indicator
+            const typingId = addTypingIndicator();
+
+            // 3. Connect to n8n Workflow
+            // -----------------------------------------------------------------
+            // PASTE YOUR N8N WEBHOOK URL HERE
+            // -----------------------------------------------------------------
+            const N8N_WEBHOOK_URL = 'YOUR_N8N_WEBHOOK_URL_HERE'; 
+            
+            try {
+                // Uncomment this block when you have your n8n URL
+                /*
+                const response = await fetch(N8N_WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: message })
+                });
+                const data = await response.json();
+                removeMessage(typingId);
+                addMessage(data.output || "I received your message!", 'bot');
+                */
+
+                // SIMULATION (Remove this when connecting to n8n)
+                setTimeout(() => {
+                    removeMessage(typingId);
+                    addMessage("This is a demo response. Connect your n8n webhook in the code to make me real! 🚀", 'bot');
+                }, 1500);
+
+            } catch (error) {
+                console.error('Error connecting to AI:', error);
+                removeMessage(typingId);
+                addMessage("Sorry, I'm having trouble connecting to the server right now.", 'bot');
+            }
+        }
+
+        function addMessage(text, sender) {
+            const container = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            div.className = sender === 'user' ? 'flex justify-end' : 'flex items-start gap-2';
+            
+            if (sender === 'user') {
+                div.innerHTML = `<div class="bg-brand-primary p-3 rounded-2xl rounded-tr-none text-sm text-white max-w-[80%]">${text}</div>`;
+            } else {
+                div.innerHTML = `
+                    <div class="w-6 h-6 bg-brand-primary/20 rounded-full flex items-center justify-center shrink-0">
+                        <i class="ph ph-robot text-brand-primary text-xs"></i>
+                    </div>
+                    <div class="bg-white/10 p-3 rounded-2xl rounded-tl-none text-sm text-gray-200 max-w-[80%]">${text}</div>
+                `;
+            }
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function addTypingIndicator() {
+            const container = document.getElementById('chat-messages');
+            const id = 'typing-' + Date.now();
+            const div = document.createElement('div');
+            div.id = id;
+            div.className = 'flex items-start gap-2';
+            div.innerHTML = `
+                <div class="w-6 h-6 bg-brand-primary/20 rounded-full flex items-center justify-center shrink-0">
+                    <i class="ph ph-robot text-brand-primary text-xs"></i>
+                </div>
+                <div class="bg-white/10 p-4 rounded-2xl rounded-tl-none flex gap-1">
+                    <div class="w-2 h-2 bg-gray-400 rounded-full typing-dot"></div>
+                    <div class="w-2 h-2 bg-gray-400 rounded-full typing-dot"></div>
+                    <div class="w-2 h-2 bg-gray-400 rounded-full typing-dot"></div>
+                </div>
+            `;
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+            return id;
+        }
+
+        function removeMessage(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }
+    </script>
+</body>
+</html>
